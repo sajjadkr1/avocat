@@ -1,30 +1,194 @@
-<nav class="navbar">
 
-  <h2>AVOCATS</h2>
+<nav class="navbar" aria-label="Navigation principale">
 
-  <ul>
-    <li>
-      <a routerLink="/avocats">
-        Trouvez un avocat
-      </a>
-    </li>
+    <!-- Logo -->
+    @if (!isAdmin) {
+        <a class="logo" routerLink="/" aria-label="Retour à l'accueil">
+            <img src="img/logo.png" alt="LegalBridge">
+        </a>
+    }
 
-    <li>
-      <a routerLink="/contact">
-        Contact
-      </a>
-    </li>
-    <li>
-      <a routerLink="/about">
-        À propos
-      </a>
-    </li>
+    <!-- Liens de navigation -->
+    <ul class="nav-links">
 
-    <li>
-      <a routerLink="/accueil">
-        Accueil
-      </a>
-    </li>
-  </ul>
+        @if (isLoginPage) {
+
+            <li>
+                <a routerLink="/" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }">
+                    Accueil
+                </a>
+            </li>
+
+            <li>
+                <a routerLink="/about" routerLinkActive="active">
+                    À propos
+                </a>
+            </li>
+
+        } @else {
+
+            <li>
+                <a routerLink="/" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }">
+                    Accueil
+                </a>
+            </li>
+
+            @if (!isAdmin) {
+
+                <li>
+                    <a routerLink="/avocats" routerLinkActive="active">
+                        Trouver un avocat
+                    </a>
+                </li>
+
+                <li>
+                    <a routerLink="/contact" routerLinkActive="active">
+                        Contact
+                    </a>
+                </li>
+
+                <li>
+                    <a routerLink="/about" routerLinkActive="active">
+                        À propos
+                    </a>
+                </li>
+
+            }
+
+            @if (isLoggedIn && !isAdmin) {
+
+                <li>
+                    <a #mesRendezVousButton
+                        class="nav-action"
+                        (click)="ouvrirMesRendezVous()"
+                        (keydown.enter)="ouvrirMesRendezVous()"
+                        (keydown.space)="ouvrirMesRendezVous(); $event.preventDefault()"
+                        tabindex="0"
+                        role="button"
+                        [attr.aria-expanded]="afficherMesRendezVous">
+                        Mes rendez-vous
+                    </a>
+                </li>
+
+            }
+
+            @if (isLoggedIn && isAdmin) {
+
+                <li>
+                    <a routerLink="/admin" routerLinkActive="active" class="admin-link">
+                        Tableau de bord
+                    </a>
+                </li>
+
+            }
+
+        }
+
+    </ul>
+
+    <!-- Zone compte -->
+    @if (!isLoginPage) {
+
+        <div class="nav-account">
+
+            @if (isLoggedIn) {
+
+                @if (isAdmin) {
+                    <span class="admin-badge">
+                        ADMIN
+                    </span>
+                } @else {
+
+                    <a routerLink="/mon-compte"
+                        routerLinkActive="active"
+                        class="account-link">
+                        <i class="fa-solid fa-user" aria-hidden="true"></i>
+                        <span>Mon compte</span>
+                    </a>
+
+                }
+
+                <button
+                    class="logout-button"
+                    type="button"
+                    (click)="seDeconnecter()"
+                    aria-label="Se déconnecter"
+                    title="Se déconnecter">
+                    <i class="fa-solid fa-arrow-right-from-bracket"
+                        aria-hidden="true"></i>
+                </button>
+
+            } @else {
+
+                <a routerLink="/login" class="login-button">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    <span>Connexion</span>
+                </a>
+
+            }
+
+        </div>
+
+    }
+
+    <!-- Fenêtre des rendez-vous -->
+    @if (afficherMesRendezVous) {
+
+        <div #rendezVousPopup class="rendez-vous-popup">
+
+            <h2>Mes rendez-vous</h2>
+
+            @if (mesRendezVous.length > 0) {
+
+                @for (
+                    rendezVous of mesRendezVous;
+                    track $any(rendezVous).id_rendez_vous
+                ) {
+
+                    <div class="rendez-vous-item">
+
+                        <p>
+                            <strong>Avocat :</strong>
+                            {{ $any(rendezVous).prenom }}
+                            {{ $any(rendezVous).nom }}
+                        </p>
+
+                        <p>
+                            <strong>Date :</strong>
+                            {{ $any(rendezVous).date_rendez_vous }}
+                        </p>
+
+                        <p>
+                            <strong>Heure :</strong>
+                            {{ $any(rendezVous).heure_rendez_vous }}
+                        </p>
+
+                        <p>
+                            <strong>Motif :</strong>
+                            {{ $any(rendezVous).motif }}
+                        </p>
+
+                        <p>
+                            <strong>Statut :</strong>
+                            {{ $any(rendezVous).statut }}
+                        </p>
+
+                    </div>
+
+                }
+
+            } @else {
+
+                <p>
+                    Aucun rendez-vous pour le moment.
+                </p>
+
+            }
+
+        </div>
+
+    }
 
 </nav>

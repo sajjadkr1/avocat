@@ -1,4 +1,5 @@
-[
+{
+  "avocats": [
     {
         "id": 1,
         "nom": "Jean Dupont",
@@ -120,3 +121,4 @@
         "langues": ["français", "arabe"]
     }
 ]
+}

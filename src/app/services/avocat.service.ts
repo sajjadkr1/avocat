@@ -1,60 +1,75 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Avocat } from '../models/avocat';
+import { environment } from '../../environments/environment';
 
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
+
 export class AvocatService {
 
-  private url = 'avocats.json';
-
-  // Stocker les résultats de la recherche
-  private avocatsRecherche: Avocat[] = [];
+    // Adresse de notre API backend
+    private apiUrl = `${environment.apiUrl}/avocats`;
 
 
-  constructor(private http: HttpClient) {}
+    // Stocke les avocats trouvés après une recherche
+    private avocatsRecherche: Avocat[] = [];
 
 
-  // Récupérer la liste complète des avocats
-  getAvocats(): Observable<Avocat[]> {
-
-    return this.http.get<Avocat[]>(this.url);
-
-  }
+    // HttpClient permet d'envoyer des requêtes HTTP à notre API
+    constructor(private http: HttpClient) {}
 
 
-  // Rechercher les avocats selon leur spécialité
-  getAvocatsBySpecialite(specialite: string): Observable<Avocat[]> {
+    // Récupère un avocat grâce à son identifiant
+    getAvocatById(id: string): Observable<Avocat> {
 
-    return this.http
-      .get<Avocat[]>(this.url)
-      .pipe(
-        map(avocats =>
-          avocats.filter(
-            avocat => avocat.specialite === specialite
-          )
-        )
-      );
+        // Exemple : /api/avocats/5
+        return this.http.get<Avocat>(
+            `${this.apiUrl}/${id}`
+        );
 
-  }
+    }
 
 
-  // Sauvegarder les résultats de la recherche
-  setAvocatsRecherche(avocats: Avocat[]) {
+    // Recherche les avocats selon
+    // la spécialisation et la ville
+    chercherAvocats(
+        specialisation: string,
+        ville: string
+    ): Observable<Avocat[]> {
 
-    this.avocatsRecherche = avocats;
+        // Prépare les paramètres envoyés au backend
+        const params = new HttpParams()
+            .set('specialisation', specialisation)
+            .set('ville', ville);
 
-  }
+
+        // Envoie la requête vers l'API
+        return this.http.get<Avocat[]>(
+            this.apiUrl,
+            { params }
+        );
+
+    }
 
 
-  // Récupérer les résultats de la recherche
-  getAvocatsRecherche(): Avocat[] {
+    // Sauvegarde les résultats de la recherche
+    // pour pouvoir les afficher dans la liste
+    setAvocatsRecherche(avocats: Avocat[]) {
 
-    return this.avocatsRecherche;
+        this.avocatsRecherche = avocats;
 
-  }
+    }
+
+
+    // Retourne les résultats de la dernière recherche
+    getAvocatsRecherche(): Avocat[] {
+
+        return this.avocatsRecherche;
+
+    }
 
 }

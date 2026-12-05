@@ -3,77 +3,118 @@
     <div class="hero-content">
 
         <h1>
-            Bienvenue sur LegalBridge
+            Trouvez un avocat adapté à votre situation
         </h1>
 
-
         <p>
-            LegalBridge est une plateforme qui aide
-            les étrangers en France à trouver un avocat
-            adapté à leur situation.
+            LegalBridge aide les étrangers en France
+            à trouver un avocat adapté à leurs besoins.
         </p>
 
+        <button
+            type="button"
+            class="hero-btn"
+            (click)="ouvrirRecherche()"
+        >
+            Commencer la recherche
+        </button>
 
     </div>
 
 </section>
 
 
-
 <!-- Zone de recherche -->
 
-<div class="search-container">
+@if (afficherRecherche) {
+
+    <div
+        id="search"
+        class="search-container"
+    >
+
+        <div class="search-box">
+
+            <h2>
+                Trouvez votre avocat
+            </h2>
 
 
-    <div class="search-box">
+            <!-- Les deux champs de recherche -->
+
+            <div class="search-fields">
 
 
-        <label>
-            Quel est votre problème ?
-        </label>
+                <!-- Problème -->
+
+                <div class="search-field">
+
+                    <label for="probleme">
+                        Quel est votre problème ?
+                    </label>
+
+                    <select
+                        id="probleme"
+                        [(ngModel)]="problemeSelectionne"
+                    >
+
+                        <option value="">
+                            Choisir un problème
+                        </option>
+
+                        <option value="immigration">
+                            Droit des étrangers
+                        </option>
+
+                        <option value="demande d'asile">
+                            Demande d'asile
+                        </option>
+
+                        <option value="logement">
+                            Logement
+                        </option>
+
+                        <option value="travail">
+                            Droit du travail
+                        </option>
+
+                    </select>
+
+                </div>
 
 
+                <!-- Ville -->
 
-        <select [(ngModel)]="problemeSelectionne">
+                <div class="search-field">
 
+                    <label for="ville">
+                        Votre ville
+                    </label>
 
-            <option value="">
-                Choisir un problème
-            </option>
+                    <input
+                        id="ville"
+                        type="text"
+                        placeholder="Ex : Paris"
+                        [(ngModel)]="villeSelectionnee"
+                    >
 
+                </div>
 
-            <option value="immigration">
-                Droit des étrangers
-            </option>
-
-
-            <option value="demande d'asile">
-                Demande d'asile
-            </option>
-
-
-            <option value="logement">
-                Logement
-            </option>
+            </div>
 
 
-            <option value="travail">
-                Droit du travail
-            </option>
+            <!-- Bouton de recherche -->
 
+            <button
+                type="button"
+                class="search-btn"
+                (click)="chercherAvocat()"
+            >
+                Rechercher un avocat
+            </button>
 
-        </select>
-
-
-
-        <button (click)="chercherAvocat()">
-
-            Trouver un avocat
-
-        </button>
-
+        </div>
 
     </div>
 
-
-</div>
+}

@@ -1,0 +1,31 @@
+import { Component } from '@angular/core';
+
+import {
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet
+} from '@angular/router';
+
+
+@Component({
+  selector: 'app-admin',
+
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet
+  ],
+
+  templateUrl: './admin.html',
+  styleUrl: './admin.css',
+})
+
+export class Admin {
+
+  sidebarOpen = true;
+
+  toggleSidebar() {
+    this.sidebarOpen = !this.sidebarOpen;
+  }
+
+}

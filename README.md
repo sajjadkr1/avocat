@@ -1,61 +1,148 @@
+
 # LegalBridge ⚖️
 
-## Plateforme de recherche d'avocats pour les étrangers en France
+LegalBridge est une application web développée pour aider les personnes étrangères en France à trouver plus facilement un avocat et à prendre rendez-vous selon leur besoin juridique.
 
-LegalBridge est une application web développée pour aider les personnes étrangères en France à trouver facilement un avocat adapté à leur situation juridique.
+## Fonctionnalités
 
-L'utilisateur peut sélectionner son problème administratif ou juridique, puis découvrir les avocats spécialisés disponibles selon le domaine recherché.
+- Inscription et connexion utilisateur
+- Authentification avec JWT
+- Consultation des avocats
+- Prise de rendez-vous
+- Consultation de ses rendez-vous
+- Espace administrateur
+- Ajout, modification et suppression des avocats
+- Gestion du statut des rendez-vous
 
----
-
-## 🎯 Objectif du projet
-
-Faciliter l'accès aux services juridiques pour les personnes qui ne maîtrisent pas parfaitement la langue française.
-
----
-
-## ✨ Fonctionnalités
-
-- Recherche d'avocats selon le problème juridique :
-  - Droit des étrangers
-  - Demande d'asile
-  - Droit du travail
-  - Logement
-
-- Affichage des informations des avocats :
-  - Nom
-  - Spécialité
-  - Ville
-  - Langues parlées
-
-- Interface simple et accessible.
-
----
-
-## 🛠️ Technologies utilisées
+## Technologies utilisées
 
 ### Frontend
 
 - Angular
 - TypeScript
-- HTML5
-- CSS3
+- HTML
+- CSS
 
-### Données
+### Backend
 
-- JSON Server (API REST locale)
+- Node.js
+- Express.js
+- API REST
+- JWT
+- bcrypt
+
+### Base de données
+
+- SQL
+- MySQL
 
 ### Outils
 
 - Git
 - GitHub
+- Postman
+- Jest
 - Visual Studio Code
 
----
+## Modèle de la base de données
 
-## 🚀 Installation du projet
+La base de données de LegalBridge est composée de 7 tables :
 
-Cloner le projet :
+- `utilisateurs` : stocke les informations des utilisateurs et leurs rôles.
+- `avocats` : contient les informations des avocats.
+- `rendez_vous` : gère les rendez-vous entre les utilisateurs et les avocats.
+- `specialisations` : contient les domaines de spécialisation juridique.
+- `exercer` : table de liaison entre les avocats et leurs spécialisations.
+- `langues` : contient les langues disponibles.
+- `parler` : table de liaison entre les avocats et les langues qu'ils parlent.
 
-```bash
-git clone https://github.com/sajjadkr1/avocat.git
+### Diagramme des relations (ERD)
+
+```mermaid
+erDiagram
+    UTILISATEURS ||--o{ RENDEZ_VOUS : "prend"
+    AVOCATS ||--o{ RENDEZ_VOUS : "concerne"
+
+    AVOCATS ||--o{ EXERCER : "possede"
+    SPECIALISATIONS ||--o{ EXERCER : "concerne"
+
+    AVOCATS ||--o{ PARLER : "parle"
+    LANGUES ||--o{ PARLER : "est utilisee par"
+
+    UTILISATEURS {
+        int id_utilisateur PK
+        varchar nom
+        varchar prenom
+        varchar email UK
+        varchar mot_de_passe
+        varchar telephone
+        varchar role
+        datetime date_creation
+    }
+
+    AVOCATS {
+        int id_avocat PK
+        varchar nom
+        varchar prenom
+        varchar email UK
+        varchar ville
+        varchar portable
+        varchar adresse
+        varchar img
+        text description
+        boolean traducteur_disponible
+    }
+
+    RENDEZ_VOUS {
+        int id_rendez_vous PK
+        int id_utilisateur FK
+        int id_avocat FK
+        date date_rendez_vous
+        time heure_rendez_vous
+        varchar statut
+        text motif
+        datetime date_creation
+    }
+
+    SPECIALISATIONS {
+        int id_specialisation PK
+        varchar nom UK
+    }
+
+    EXERCER {
+        int id_avocat PK, FK
+        int id_specialisation PK, FK
+    }
+
+    LANGUES {
+        int id_langue PK
+        varchar nom UK
+    }
+
+    PARLER {
+        int id_avocat PK, FK
+        int id_langue PK, FK
+    }
+```
+
+## Tests
+
+Le projet contient des tests unitaires avec Jest.
+
+J’utilise également Postman pour tester manuellement les routes de l’API.
+
+## Sécurité
+
+- Hashage des mots de passe avec bcrypt
+- Authentification avec JWT
+- Protection des routes administrateur
+- Validation des données côté serveur
+- Requêtes SQL paramétrées
+
+## Objectif du projet
+
+Ce projet m’a permis de développer une application full-stack avec Angular, Node.js, Express et SQL, tout en travaillant sur l’authentification, les API REST, la gestion des rendez-vous et l’administration.
+
+## Auteur
+
+Sajjad

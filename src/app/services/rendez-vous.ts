@@ -3,6 +3,7 @@ import {
   HttpClient,
   HttpHeaders
 } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 
 @Injectable({
@@ -12,8 +13,7 @@ import {
 
 export class RendezVous {
 
-  private apiUrl =
-    'http://localhost:5000/api/rendez-vous';
+ private apiUrl = `${environment.apiUrl}/rendez-vous`;
 
 
   constructor(

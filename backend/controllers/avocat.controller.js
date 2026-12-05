@@ -63,9 +63,20 @@ const rechercherAvocats = (req, res) => {
 // Récupérer un avocat par son ID
 const getAvocatById = (req, res) => {
 
-    const id = req.params.id;
+    const id = Number(req.params.id);
+
+    // Vérifier que l'ID est un entier positif
+    if (!Number.isInteger(id) || id <= 0) {
+
+        return res.status(400).json({
+            error: 'ID invalide'
+        });
+
+    }
+
     avocatModel.getAvocatById(id, (err, result) => {
-if (err) {
+
+        if (err) {
 
             console.log(err);
 
@@ -74,7 +85,7 @@ if (err) {
             });
 
         }
-        
+
         if (result.length === 0) {
 
             return res.status(404).json({
@@ -82,6 +93,7 @@ if (err) {
             });
 
         }
+
         const avocat = result[0];
 
         // Transformer les langues en tableau
@@ -89,11 +101,12 @@ if (err) {
             ? avocat.langues.split(',')
             : [];
 
-
         res.json(avocat);
+
     });
 
-            };
+};
+
 
 
 

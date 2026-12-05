@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Avocat } from '../models/avocat';
+import { environment } from '../../environments/environment';
 
 
 @Injectable({
@@ -9,12 +10,9 @@ import { Avocat } from '../models/avocat';
 })
 
 export class AvocatService {
-    getAvocats() {
-      throw new Error('Method not implemented.');
-    }
 
     // Adresse de notre API backend
-    private apiUrl = 'http://localhost:5000/api/avocats';
+    private apiUrl = `${environment.apiUrl}/avocats`;
 
 
     // Stocke les avocats trouvés après une recherche

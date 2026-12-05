@@ -56,3 +56,6 @@ coverage/
 # Archive et métadonnées Windows
 /avocat-interface.zip
 *:Zone.Identifier
+# Uploaded images
+backend/uploads/*
+!backend/uploads/.gitkeep

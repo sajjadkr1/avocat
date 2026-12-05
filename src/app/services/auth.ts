@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders  } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 
 @Injectable({
@@ -9,8 +10,7 @@ import { HttpClient, HttpHeaders  } from '@angular/common/http';
 
 export class Auth {
 
-  private apiUrl =
-    'http://localhost:5000/api/utilisateurs';
+  private apiUrl = `${environment.apiUrl}/utilisateurs`;
 
 
   constructor(

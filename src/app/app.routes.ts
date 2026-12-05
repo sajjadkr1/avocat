@@ -12,6 +12,7 @@ import { AdminAjouterAvocat } from './admin/admin-ajouter-avocat/admin-ajouter-a
 import { AdminRendezVous } from './admin/admin-rendez-vous/admin-rendez-vous';
 import { authGuard } from './guards/auth.guard';
 import { MonCompte } from './components/mon-compte/mon-compte';
+import { PolitiqueConfidentialite } from './politique-confidentialite/politique-confidentialite';
 
 export const routes: Routes = [
 
@@ -80,6 +81,11 @@ export const routes: Routes = [
   path: 'mon-compte',
   component: MonCompte,
   canActivate: [authGuard]
+},
+
+{
+  path: 'politique-confidentialite',
+  component: PolitiqueConfidentialite
 },
 
 ];

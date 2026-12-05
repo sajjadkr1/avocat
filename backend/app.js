@@ -15,11 +15,13 @@ app.use(
     express.static(path.join(__dirname, 'uploads'))
 );
 // Autorise le frontend Angular à communiquer avec notre API
+const allowedOrigins = (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
 app.use(cors({
-    origin: [
-        'http://localhost:4200',
-        'http://127.0.0.1:4200'
-    ]
+    origin: allowedOrigins
 }));
 
 // Routes des avocats
